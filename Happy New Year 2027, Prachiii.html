@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Prachiii ✨</title>
+
+  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & MIDNIGHT STARLIGHT THEME
+       ========================================================================== */
+    :root {
+      --bg-deep: #07040f;
+      --bg-mid: #150924;
+      --bg-velvet: #220d2c;
+      --champagne: #f6d38b;
+      --champagne-soft: #fde6b8;
+      --rose-gold: #fb7185;
+      --rose-deep: #e11d48;
+      --blush: #fecdd3;
+      --text-main: #fff5f7;
+      --text-muted: rgba(254, 205, 211, 0.78);
+      --glass-bg: rgba(24, 11, 38, 0.62);
+      --glass-border: rgba(246, 211, 139, 0.24);
+      --glass-border-rose: rgba(251, 113, 133, 0.3);
+      --shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 24px rgba(251, 113, 133, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 20% 10%, rgba(251, 113, 133, 0.14), transparent 40%),
+                  radial-gradient(circle at 80% 85%, rgba(246, 211, 139, 0.12), transparent 45%),
+                  linear-gradient(170deg, var(--bg-deep) 0%, var(--bg-mid) 48%, var(--bg-velvet) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Shimmering Champagne & Rose Gold Gradient Text */
+    .shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #f6d38b 10%,
+        #fff5e1 28%,
+        #fb7185 48%,
+        #f6d38b 72%,
+        #fde6b8 90%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      to { background-position: 220% center; }
+    }
+
+    /* ==========================================================================
+       2. FULL-SCREEN CANVAS LAYERS (STARFIELD & FIREWORKS)
+       ========================================================================== */
+    #starfieldCanvas,
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #starfieldCanvas { z-index: 1; }
+    #fireworksCanvas { z-index: 80; }
+
+    /* Sky Lantern Floating Layer */
+    #lanternLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 75;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       3. FLOATING SPINNING VINYL MUSIC PLAYER
+       ========================================================================== */
+    .vinyl-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 260;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      background: rgba(18, 8, 30, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(251, 113, 133, 0.2);
+      color: var(--champagne-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vinyl-pill.visible { display: inline-flex; }
+    .vinyl-pill:active { transform: scale(0.94); }
+
+    .vinyl-disc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #fb7185 0 22%, #111 23% 36%, #2a1834 37% 42%, #0c0712 43% 70%, #2a1834 71% 75%, #09050e 76% 100%);
+      border: 1.5px solid rgba(246, 211, 139, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.35);
+      animation: spinVinyl 4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--champagne);
+    }
+
+    .vinyl-pill.playing .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes spinVinyl {
+      to { transform: rotate(360deg); }
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to top, var(--rose-gold), var(--champagne));
+      transition: height 0.2s ease;
+    }
+
+    .vinyl-pill.playing .eq-bars span:nth-child(1) { animation: eqAnim 0.65s ease-in-out infinite alternate; }
+    .vinyl-pill.playing .eq-bars span:nth-child(2) { animation: eqAnim 0.48s ease-in-out 0.14s infinite alternate; }
+    .vinyl-pill.playing .eq-bars span:nth-child(3) { animation: eqAnim 0.72s ease-in-out 0.26s infinite alternate; }
+
+    @keyframes eqAnim {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    /* ==========================================================================
+       4. STAGE 1: THE MIDNIGHT PORTAL (ENTRY INTRO)
+       ========================================================================== */
+    #midnightPortal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, rgba(251, 113, 133, 0.16), transparent 55%),
+                  radial-gradient(circle at 50% 75%, rgba(246, 211, 139, 0.1), transparent 50%),
+                  rgba(7, 4, 15, 0.92);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.95s ease, transform 0.95s ease;
+    }
+
+    #midnightPortal.fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .portal-kicker {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-shadow: 0 0 14px rgba(246, 211, 139, 0.45);
+    }
+
+    .portal-title {
+      font-size: clamp(46px, 12vw, 72px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 6px 24px rgba(251, 113, 133, 0.28));
+    }
+
+    /* Countdown Box */
+    .countdown-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .cd-unit {
+      min-width: 64px;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 211, 139, 0.26);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 16px rgba(251, 113, 133, 0.08);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--champagne-soft);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .welcome-2027-pill {
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(246, 211, 139, 0.12);
+      border: 1px solid rgba(246, 211, 139, 0.45);
+      color: var(--champagne-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 0 28px rgba(246, 211, 139, 0.22);
+    }
+
+    /* Luminous Heart Enter Button */
+    .portal-enter-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(246, 211, 139, 0.55);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.88), rgba(157, 23, 77, 0.92));
+      color: #fffdf9;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55), 0 14px 36px rgba(225, 29, 72, 0.4);
+      animation: pulseGlow 2.2s infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .portal-enter-btn:active { transform: scale(0.95); }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55), 0 14px 36px rgba(225, 29, 72, 0.4); }
+      70% { box-shadow: 0 0 0 18px rgba(251, 113, 133, 0), 0 14px 36px rgba(225, 29, 72, 0.4); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0), 0 14px 36px rgba(225, 29, 72, 0.4); }
+    }
+
+    .portal-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(254, 205, 211, 0.6);
+    }
+
+    /* ==========================================================================
+       5. MAIN EXPERIENCE LAYOUT & GLASSMORPHISM CARDS
+       ========================================================================== */
+    #mainExperience {
+      position: relative;
+      z-index: 15;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 78px 18px 104px;
+      display: none;
+    }
+
+    #mainExperience.active {
+      display: block;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lux-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 30px 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-luxury);
+      overflow: hidden;
+    }
+
+    .lux-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(246, 211, 139, 0.35), rgba(251, 113, 133, 0.2), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 10.5px;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 7.5vw, 36px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+      color: var(--champagne);
+      font-size: 13px;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      height: 1px;
+      width: 58px;
+      background: linear-gradient(90deg, transparent, rgba(246, 211, 139, 0.65), transparent);
+    }
+
+    /* ==========================================================================
+       6. HERO & LIVE RELATIONSHIP COUNTER
+       ========================================================================== */
+    .hero-block {
+      text-align: center;
+      padding: 12px 6px 26px;
+    }
+
+    .hero-title {
+      font-size: clamp(46px, 12.5vw, 68px);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 26px;
+    }
+
+    .together-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .together-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      border-radius: 16px;
+      padding: 14px 6px;
+      text-align: center;
+    }
+
+    .together-val {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--champagne-soft);
+      line-height: 1;
+    }
+
+    .together-lbl {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       7. GLOWING VERTICAL TIMELINE (AUG – DEC 2026 & 2027)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      text-align: left;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--champagne), var(--rose-gold), rgba(246, 211, 139, 0.3));
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 22px;
+    }
+
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-node {
+      position: absolute;
+      left: -25px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--champagne-soft) 0%, var(--rose-gold) 70%);
+      box-shadow: 0 0 14px rgba(251, 113, 133, 0.85), 0 0 24px rgba(246, 211, 139, 0.5);
+    }
+
+    .tl-date {
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 700;
+    }
+
+    .tl-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+      margin: 2px 0 4px;
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       8. CINEMATIC PHOTO GALLERY CAROUSEL & LIGHTBOX
+       ========================================================================== */
+    .carousel-shell {
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px 12px;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .photo-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: rgba(14, 6, 24, 0.78);
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      border-radius: 22px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1f0c2e, #311238, #190924);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-slide:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+
+    /* Aesthetic Shimmering Fallback Placeholder */
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 30% 25%, rgba(251, 113, 133, 0.22), transparent 55%),
+                  radial-gradient(circle at 75% 80%, rgba(246, 211, 139, 0.16), transparent 55%),
+                  linear-gradient(155deg, #1a0b28 0%, #2b1033 100%);
+    }
+
+    .photo-fallback-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 139, 0.45);
+      background: rgba(251, 113, 133, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(251, 113, 133, 0.25);
+    }
+
+    .photo-fallback-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--champagne-soft);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .photo-fallback-hint {
+      font-size: 11px;
+      color: rgba(254, 205, 211, 0.6);
+      max-width: 220px;
+    }
+
+    .photo-caption {
+      font-family: 'Great Vibes', cursive;
+      font-size: 27px;
+      color: var(--champagne-soft);
+      margin-top: 14px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .photo-meta {
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(251, 113, 133, 0.85);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    .car-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--champagne-soft);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .car-btn:active { transform: scale(0.9); background: rgba(251, 113, 133, 0.2); }
+
+    .car-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .car-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(254, 205, 211, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .car-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--champagne));
+      box-shadow: 0 0 10px rgba(246, 211, 139, 0.6);
+    }
+
+    /* Fullscreen Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 450;
+      background: rgba(5, 2, 12, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightboxImg {
+      max-width: 94vw;
+      max-height: 74vh;
+      border-radius: 16px;
+      border: 1.5px solid rgba(246, 211, 139, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      object-fit: contain;
+    }
+
+    #lightboxCaption {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: var(--champagne-soft);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 139, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       9. INTERACTIVE SKY LANTERN RITUAL
+       ========================================================================== */
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .wish-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--blush);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wish-chip:hover,
+    .wish-chip:active {
+      background: rgba(251, 113, 133, 0.2);
+      border-color: var(--champagne);
+    }
+
+    .wish-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      background: rgba(10, 5, 18, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .wish-input::placeholder { color: rgba(254, 205, 211, 0.45); }
+    .wish-input:focus { border-color: var(--champagne); box-shadow: 0 0 14px rgba(246, 211, 139, 0.2); }
+
+    .lantern-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(246, 211, 139, 0.55);
+      background: linear-gradient(135deg, #d97706, #ea580c, #be185d);
+      color: #fffdf9;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.32);
+      transition: transform 0.2s ease;
+    }
+
+    .lantern-btn:active { transform: scale(0.97); }
+
+    .lantern-stats {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--champagne);
+      letter-spacing: 0.6px;
+    }
+
+    .lantern-reply {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(246, 211, 139, 0.1);
+      border: 1px solid rgba(246, 211, 139, 0.35);
+      color: var(--champagne-soft);
+      font-size: 13px;
+      animation: fadeUpSoft 0.5s ease forwards;
+    }
+
+    .lantern-reply.show { display: block; }
+
+    @keyframes fadeUpSoft {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animated Floating Sky Lantern Element */
+    .sky-lantern {
+      position: absolute;
+      bottom: -90px;
+      width: 52px;
+      height: 68px;
+      border-radius: 24px 24px 12px 12px;
+      background: radial-gradient(circle at 50% 65%, #fffbeb 0%, #fbbf24 38%, #f97316 76%, #9a3412 100%);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.85), 0 0 56px rgba(249, 115, 22, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+      animation: floatLantern 9.5s ease-in forwards;
+    }
+
+    .sky-lantern::after {
+      content: '';
+      width: 14px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 12px #fef08a;
+    }
+
+    .lantern-tag {
+      position: absolute;
+      top: 74px;
+      white-space: nowrap;
+      font-size: 11px;
+      color: #fde68a;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      background: rgba(15, 6, 26, 0.65);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.35);
+    }
+
+    @keyframes floatLantern {
+      0% { transform: translateY(0) translateX(0) scale(0.85) rotate(-3deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(-55vh) translateX(22px) scale(1) rotate(3deg); opacity: 0.95; }
+      100% { transform: translateY(-118vh) translateX(-16px) scale(0.62) rotate(-2deg); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       10. TYPEWRITER MIDNIGHT LETTER
+       ========================================================================== */
+    .velvet-letter {
+      background: linear-gradient(165deg, rgba(28, 10, 42, 0.85), rgba(14, 5, 24, 0.92));
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: left;
+      position: relative;
+    }
+
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      color: var(--champagne-soft);
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    #letterBody {
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgba(255, 245, 247, 0.92);
+      white-space: pre-line;
+      min-height: 160px;
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--champagne);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: caretBlink 0.8s infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      text-align: right;
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: var(--rose-gold);
+    }
+
+    .letter-action-btn {
+      margin-top: 16px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.38);
+      background: rgba(246, 211, 139, 0.1);
+      color: var(--champagne-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       11. 6 INTERACTIVE 3D PROMISE FLIP CARDS
+       ========================================================================== */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .flip-card {
+      height: 148px;
+      perspective: 950px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .flip-front {
+      background: linear-gradient(150deg, rgba(251, 113, 133, 0.14), rgba(24, 10, 38, 0.85));
+      border: 1px solid rgba(246, 211, 139, 0.28);
+    }
+
+    .flip-icon { font-size: 26px; margin-bottom: 6px; }
+
+    .flip-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--champagne-soft);
+      line-height: 1.2;
+    }
+
+    .flip-tap {
+      font-size: 9.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(251, 113, 133, 0.85);
+      margin-top: 6px;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #be185d, #881337);
+      border: 1px solid rgba(246, 211, 139, 0.5);
+      color: #fffdf9;
+      transform: rotateY(180deg);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       12. GRAND FINALE: PRESS & HOLD HEART SCANNER -> 2027 GOLDEN LOVE PASS
+       ========================================================================== */
+    .scanner-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0 4px;
+    }
+
+    .hold-ring-btn {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.26), rgba(20, 8, 32, 0.85));
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 32px rgba(251, 113, 133, 0.24);
+    }
+
+    .hold-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(246, 211, 139, 0.2);
+      stroke-width: 5;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#goldRoseGrad);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .scanner-heart {
+      font-size: 46px;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 0 14px rgba(251, 113, 133, 0.85));
+    }
+
+    .hold-ring-btn.holding .scanner-heart {
+      animation: fastBeat 0.32s infinite alternate;
+    }
+
+    @keyframes fastBeat {
+      from { transform: scale(1); }
+      to { transform: scale(1.24); }
+    }
+
+    .hold-status {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--champagne-soft);
+      font-weight: 500;
+    }
+
+    /* Metallic Champagne-Gold 2027 VIP Forever Pass */
+    .golden-pass {
+      display: none;
+      position: relative;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #2c1709 0%, #5c3a14 25%, #d4a348 52%, #7c4d18 78%, #261308 100%);
+      border: 2px solid #fde68a;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 36px rgba(246, 211, 139, 0.35);
+      color: #fffbeb;
+      overflow: hidden;
+      animation: passReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .golden-pass.unlocked { display: block; }
+
+    .golden-pass::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.25) 50%, transparent 60%);
+      animation: foilShine 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes foilShine {
+      0% { transform: translateX(-60%); }
+      100% { transform: translateX(60%); }
+    }
+
+    @keyframes passReveal {
+      from { opacity: 0; transform: scale(0.84) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .pass-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(15, 7, 2, 0.55);
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .pass-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fffbeb;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .pass-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #fef08a;
+      margin: 4px 0 10px;
+    }
+
+    .pass-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 251, 235, 0.94);
+      margin-bottom: 16px;
+    }
+
+    .pass-footer {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed rgba(253, 230, 138, 0.45);
+      padding-top: 12px;
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* Fireworks Celebration Button */
+    .fireworks-cta {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.45);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.22), rgba(246, 211, 139, 0.16));
+      color: var(--champagne-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .fireworks-cta:active { transform: scale(0.96); background: rgba(251, 113, 133, 0.34); }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12.5px;
+      color: rgba(254, 205, 211, 0.62);
+    }
+
+    /* ==========================================================================
+       13. DISCREET CUSTOMIZE GEAR & DRAWER
+       ========================================================================== */
+    .gear-fab {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 250;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 139, 0.2);
+      background: rgba(15, 6, 26, 0.65);
+      color: rgba(246, 211, 139, 0.55);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.38;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .gear-fab:hover,
+    .gear-fab:active {
+      opacity: 1;
+      transform: rotate(35deg);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 460;
+      background: rgba(4, 2, 10, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 500px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #140822;
+      border-top: 1px solid rgba(246, 211, 139, 0.35);
+      border-radius: 26px 26px 0 0;
+      padding: 22px 20px 30px;
+      color: var(--text-main);
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(246, 211, 139, 0.18);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .drawer-head h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--champagne-soft);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 211, 139, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .d-field { margin-bottom: 14px; text-align: left; }
+
+    .d-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .d-field input[type="date"],
+    .d-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(246, 211, 139, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .d-tip {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--blush);
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .d-tip code {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--champagne-soft);
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .upload-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px dashed rgba(246, 211, 139, 0.4);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--champagne-soft);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .upload-chip input { display: none; }
+
+    .d-save-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #be185d, #e11d48);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translate(-50%, 30px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 500;
+      background: rgba(24, 10, 38, 0.95);
+      border: 1px solid rgba(246, 211, 139, 0.45);
+      color: var(--champagne-soft);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Song Audio Element (auto-plays song.mp3 from same GitHub folder) -->
+  <audio id="bgSong" src="song.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- Full-screen Background Starfield + Shooting Stars -->
+  <canvas id="starfieldCanvas"></canvas>
+
+  <!-- Floating Sky Lanterns Layer -->
+  <div id="lanternLayer"></div>
+
+  <!-- Full-screen Interactive Fireworks Canvas -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Floating Top-Right Spinning Vinyl Music Pill -->
+  <button class="vinyl-pill" id="vinylBtn" type="button" aria-label="Toggle music">
+    <span class="vinyl-disc"></span>
+    <span class="eq-bars"><span></span><span></span><span></span></span>
+    <span id="vinylLabel">Playing</span>
+  </button>
+
+  <!-- ========================================================================
+       1. THE MIDNIGHT PORTAL (FULL-SCREEN ENTRY INTRO)
+       ======================================================================== -->
+  <section id="midnightPortal">
+    <p class="portal-kicker">Our First New Year Together • 2027</p>
+    <h1 class="portal-title font-script shimmer-text">For My Dearest Prachiii</h1>
+
+    <!-- Live Countdown to Jan 1, 2027 00:00:00 -->
+    <div class="countdown-wrap" id="countdownWrap">
+      <div class="cd-unit"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Mins</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Secs</span></div>
+    </div>
+
+    <button class="portal-enter-btn" id="enterPortalBtn" type="button">
+      <span>💖</span>
+      <span>Tap to Enter 2027 With Me ✨</span>
+    </button>
+
+    <p class="portal-note">Turn your volume up for the full experience</p>
+  </section>
+
+  <!-- ========================================================================
+       MAIN EXPERIENCE
+       ======================================================================== -->
+  <main id="mainExperience">
+
+    <!-- 2. HERO SECTION & LIVE RELATIONSHIP COUNTER -->
+    <section class="hero-block reveal">
+      <span class="section-kicker">✨ Midnight Starlight Edition • 2027 ✨</span>
+      <h1 class="hero-title font-script shimmer-text">Happy New Year 2027,<br />Prachiii</h1>
+      <div class="gold-divider">✦</div>
+      <p class="hero-desc">
+        From the moment our story began in August 2026 to stepping into our very first New Year together —
+        every single second with you has been my favorite chapter.
+      </p>
+
+      <div class="lux-card" style="margin-bottom: 0; padding: 22px 16px;">
+        <span class="section-kicker" style="margin-bottom: 4px;">Together Since August 2026</span>
+        <p style="font-size: 12px; color: var(--text-muted);" id="startDateLabel">Counting every heartbeat since Aug 1, 2026</p>
+        <div class="together-grid">
+          <div class="together-cell"><span class="together-val" id="relDays">0</span><span class="together-lbl">Days</span></div>
+          <div class="together-cell"><span class="together-val" id="relHours">00</span><span class="together-lbl">Hours</span></div>
+          <div class="together-cell"><span class="together-val" id="relMins">00</span><span class="together-lbl">Mins</span></div>
+          <div class="together-cell"><span class="together-val" id="relSecs">00</span><span class="together-lbl">Secs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR STORY SO FAR — GLOWING TIMELINE -->
+    <section class="lux-card reveal" style="text-align: center;">
+      <span class="section-kicker">Chapter One</span>
+      <h2 class="section-heading">Our Story So Far</h2>
+      <p class="section-sub">How August 2026 quietly turned into my favorite year</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-date">August 2026</div>
+          <div class="tl-title">Where It All Began ✨</div>
+          <p class="tl-desc">The month our story started and my whole world became brighter.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-date">September 2026</div>
+          <div class="tl-title">Falling Deeper 💫</div>
+          <p class="tl-desc">Endless conversations, late-night smiles, and realizing how rare you are.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-date">October &amp; November 2026</div>
+          <div class="tl-title">My Favorite Place 🌹</div>
+          <p class="tl-desc">Every ordinary day felt magical just because you were in it.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-date">December 2026</div>
+          <div class="tl-title">My Best Chapter 🥂</div>
+          <p class="tl-desc">Ending 2026 grateful for every single second with you, Prachiii.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-date">January 2027 &amp; Beyond</div>
+          <div class="tl-title">Forever Starts Here 💖</div>
+          <p class="tl-desc">Stepping into our very first New Year together, hand in hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CINEMATIC PHOTO GALLERY + LIGHTBOX -->
+    <section class="lux-card reveal" style="text-align: center;">
+      <span class="section-kicker">Starlight Gallery</span>
+      <h2 class="section-heading">My Favorite Views — Prachiii</h2>
+      <p class="section-sub">Swipe through or tap any frame to view full-screen</p>
+
+      <div class="carousel-shell">
+        <div class="carousel-track" id="photoCarousel"></div>
+
+        <div class="carousel-controls">
+          <button class="car-btn" id="prevPhotoBtn" type="button" aria-label="Previous photo">‹</button>
+          <div class="car-dots" id="carouselDots"></div>
+          <button class="car-btn" id="nextPhotoBtn" type="button" aria-label="Next photo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE SKY LANTERN RITUAL -->
+    <section class="lux-card reveal" style="text-align: center;">
+      <span class="section-kicker">New Year's Eve Ritual</span>
+      <h2 class="section-heading">Release a Wish into 2027 🏮</h2>
+      <p class="section-sub">Type a wish or pick one below, then light your sky lantern</p>
+
+      <div class="wish-chips">
+        <button class="wish-chip" type="button" data-wish="More adventures together">✨ More adventures together</button>
+        <button class="wish-chip" type="button" data-wish="Endless happiness &amp; peace">💫 Endless happiness &amp; peace</button>
+        <button class="wish-chip" type="button" data-wish="Always us">💖 Always us</button>
+      </div>
+
+      <input type="text" id="wishInput" class="wish-input" maxlength="60" placeholder="Write your 2027 wish here..." />
+
+      <button class="lantern-btn" id="releaseLanternBtn" type="button">Light &amp; Release Lantern ✨</button>
+
+      <div class="lantern-stats">Wishes Sent to the Sky: <strong id="wishCount">0</strong></div>
+
+      <div class="lantern-reply" id="lanternReply">
+        May every single wish in your heart come true in 2027, Prachiii 💖
+      </div>
+    </section>
+
+    <!-- 6. TYPEWRITER MIDNIGHT LETTER -->
+    <section class="lux-card reveal" id="letterSection" style="text-align: center;">
+      <span class="section-kicker">Midnight Note</span>
+      <h2 class="section-heading">My New Year Letter to Prachiii</h2>
+      <p class="section-sub">Written for you under the stars of 2027</p>
+
+      <div class="velvet-letter">
+        <div class="letter-salutation">My Dearest Prachiii,</div>
+        <div id="letterBody"></div>
+        <div class="letter-sign">Forever Yours ❤</div>
+      </div>
+
+      <button class="letter-action-btn" id="readFullLetterBtn" type="button">Read Full Letter</button>
+    </section>
+
+    <!-- 7. MY 2027 PROMISES TO YOU (6 INTERACTIVE 3D FLIP CARDS) -->
+    <section class="lux-card reveal" style="text-align: center;">
+      <span class="section-kicker">Six Little Vows</span>
+      <h2 class="section-heading">My 2027 Promises to You</h2>
+      <p class="section-sub">Tap each rose-gold card to flip it open</p>
+
+      <div class="promise-grid" id="promiseGrid"></div>
+    </section>
+
+    <!-- 8. GRAND FINALE: PRESS & HOLD HEART -> 2027 GOLDEN LOVE PASS -->
+    <section class="lux-card reveal" style="text-align: center;">
+      <span class="section-kicker">Grand Finale</span>
+      <h2 class="section-heading">Your 2027 Golden Gift</h2>
+      <p class="section-sub" id="scannerSubtitle">Press &amp; Hold for 2 Seconds to Unlock Your 2027 Gift</p>
+
+      <div class="scanner-wrap" id="scannerWrap">
+        <button class="hold-ring-btn" id="holdHeartBtn" type="button" aria-label="Press and hold to unlock">
+          <svg class="hold-ring-svg" viewBox="0 0 132 132">
+            <defs>
+              <linearGradient id="goldRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f6d38b" />
+                <stop offset="100%" stop-color="#fb7185" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="66" cy="66" r="60"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="66" cy="66" r="60"></circle>
+          </svg>
+          <span class="scanner-heart">💖</span>
+        </button>
+        <p class="hold-status" id="holdStatus">Hold the heart…</p>
+      </div>
+
+      <!-- Unlocked Metallic Champagne-Gold Pass -->
+      <div class="golden-pass" id="goldenPass">
+        <div class="pass-badge">✦ Official 2027 Keepsake ✦</div>
+        <div class="pass-title">2027 VIP FOREVER PASS</div>
+        <div class="pass-name">Exclusively for Prachiii</div>
+        <p class="pass-desc">
+          Good for unlimited hugs, midnight talks, surprise dates, forehead kisses,
+          and my whole heart — all 365 days of 2027 and beyond.
+        </p>
+        <div class="pass-footer">
+          <span>Since Aug 2026</span>
+          <span>Valid: Forever ∞</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Midnight Fireworks Celebration Button -->
+    <div class="reveal">
+      <button class="fireworks-cta" id="launchFireworksBtn" type="button">
+        Tap for Midnight Fireworks 🎆
+      </button>
+      <footer>
+        Crafted with all my love for <strong>Prachiii</strong> • Happy New Year 2027 ✨<br />
+        <span style="font-size: 11px; opacity: 0.7;">(Tip: Double-tap the night sky anytime for fireworks)</span>
+      </footer>
+    </div>
+
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="closeLightboxBtn" type="button" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="Prachiii" />
+    <div id="lightboxCaption"></div>
+  </div>
+
+  <!-- Discreet Bottom-Right Customize Gear -->
+  <button class="gear-fab" id="openDrawerBtn" type="button" title="Live Preview & Customize" aria-label="Customize">⚙</button>
+
+  <!-- Customize Drawer -->
+  <div class="drawer-backdrop" id="customizeDrawer" role="dialog" aria-modal="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Customize &amp; Live Preview</h3>
+        <button class="drawer-close" id="closeDrawerBtn" type="button">&times;</button>
+      </div>
+
+      <div class="d-tip">
+        ✨ <strong>GitHub Upload Tip:</strong> Place <code>song.mp3</code> and <code>prachi1.jpg</code> – <code>prachi5.jpg</code> in the same repo folder as <code>index.html</code> so they load automatically for Prachiii. Use the buttons below to preview files from your phone right now.
+      </div>
+
+      <div class="d-field">
+        <label for="inputStartDate">Exact August 2026 Anniversary Date</label>
+        <input type="date" id="inputStartDate" value="2026-08-01" />
+      </div>
+
+      <div class="d-field">
+        <label>Preview Photos (prachi1.jpg – prachi5.jpg)</label>
+        <div class="upload-grid">
+          <label class="upload-chip">Photo 1<input type="file" accept="image/*" data-slot="0" class="photo-upload-input" /></label>
+          <label class="upload-chip">Photo 2<input type="file" accept="image/*" data-slot="1" class="photo-upload-input" /></label>
+          <label class="upload-chip">Photo 3<input type="file" accept="image/*" data-slot="2" class="photo-upload-input" /></label>
+          <label class="upload-chip">Photo 4<input type="file" accept="image/*" data-slot="3" class="photo-upload-input" /></label>
+          <label class="upload-chip">Photo 5<input type="file" accept="image/*" data-slot="4" class="photo-upload-input" /></label>
+          <label class="upload-chip" style="border-color: var(--rose-gold); color: var(--blush);">Test MP3<input type="file" accept="audio/*" id="inputMp3Test" /></label>
+        </div>
+      </div>
+
+      <div class="d-field">
+        <label for="inputLetterText">New Year Letter Text</label>
+        <textarea id="inputLetterText" rows="4"></textarea>
+      </div>
+
+      <button class="d-save-btn" id="saveDrawerBtn" type="button">Apply &amp; Close</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast">Updated!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONFIGURATION & CONTENT DATA
+         ====================================================================== */
+      const state = {
+        startDate: '2026-08-01T00:00:00',
+        letter:
+          "Before 2026 ends, I just want to pause and thank the universe for August — the month you walked into my life and quietly changed everything for the better.\n\n" +
+          "In just these few months, you have become my favorite notification, my calmest place, and the reason behind my biggest smiles. Every late-night talk, every laugh, and every little moment with you has made 2026 unforgettable.\n\n" +
+          "Now we are stepping into 2027 — our very first New Year together. I don't know every surprise the year holds, but I know I want to live all of it right beside you. Happy New Year 2027, Prachiii. Here's to us, to our memories, and to forever.",
+        photos: [
+          { file: 'prachi1.jpg', caption: 'The smile that stole my heart', meta: 'Memory 01 • Prachiii', quote: '“In a sky full of stars, my eyes always find you.”', customUrl: null },
+          { file: 'prachi2.jpg', caption: 'My favorite notification & person', meta: 'Memory 02 • Prachiii', quote: '“Every ordinary day turns golden with you.”', customUrl: null },
+          { file: 'prachi3.jpg', caption: 'Every moment with you is gold', meta: 'Memory 03 • Prachiii', quote: '“Since August 2026, my favorite place is beside you.”', customUrl: null },
+          { file: 'prachi4.jpg', caption: 'Prettiest soul in the world', meta: 'Memory 04 • Prachiii', quote: '“Soft heart, brightest smile, endlessly rare.”', customUrl: null },
+          { file: 'prachi5.jpg', caption: 'To a million more memories in 2027', meta: 'Memory 05 • Prachiii', quote: '“Our best chapters are still waiting ahead.”', customUrl: null }
+        ],
+        promises: [
+          { icon: '🤍', title: 'Always Your Safe Space', back: 'Whenever the world feels heavy, my arms and my heart will always be your quiet home.' },
+          { icon: '🥂', title: 'More Unforgettable Dates', back: 'Long walks, spontaneous treats, cozy evenings, and making 2027 full of our favorite stories.' },
+          { icon: '🌹', title: 'Endless Patience & Care', back: 'Through every mood, busy day, or tiny storm — I promise to hold your hand gently.' },
+          { icon: '🎧', title: 'Listening to Every Little Thing', back: 'From your biggest dreams to the tiniest details of your day, I always want to hear it all.' },
+          { icon: '✨', title: 'Celebrating Every Win With You', back: 'I will always be your loudest cheerleader, proud of every step you take in 2027.' },
+          { icon: '💖', title: 'Choosing You Every Single Day', back: 'Not just on special days — I choose you, Prachiii, in every quiet ordinary moment too.' }
+        ]
+      };
+
+      /* ======================================================================
+         2. TOAST HELPER
+         ====================================================================== */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+      }
+
+      /* ======================================================================
+         3. STARFIELD + SHOOTING STARS CANVAS
+         ====================================================================== */
+      const starCanvas = document.getElementById('starfieldCanvas');
+      const starCtx = starCanvas.getContext('2d');
+      let stars = [];
+      let shootingStars = [];
+
+      function resizeStarfield() {
+        starCanvas.width = window.innerWidth;
+        starCanvas.height = window.innerHeight;
+        stars = [];
+        const count = Math.min(130, Math.floor((window.innerWidth * window.innerHeight) / 6800));
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * starCanvas.width,
+            y: Math.random() * starCanvas.height,
+            r: Math.random() * 1.6 + 0.4,
+            baseAlpha: Math.random() * 0.55 + 0.25,
+            speed: Math.random() * 0.02 + 0.008,
+            phase: Math.random() * Math.PI * 2,
+            tint: Math.random() > 0.72 ? '#f6d38b' : (Math.random() > 0.5 ? '#fecdd3' : '#ffffff')
+          });
+        }
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * starCanvas.width * 0.8 + starCanvas.width * 0.1,
+          y: Math.random() * starCanvas.height * 0.35,
+          vx: 7 + Math.random() * 5,
+          vy: 3.5 + Math.random() * 3,
+          len: 70 + Math.random() * 55,
+          life: 1
+        });
+      }
+
+      function animateStarfield() {
+        starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+
+        // Twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const alpha = s.baseAlpha * (0.55 + 0.45 * Math.sin(s.phase));
+          starCtx.beginPath();
+          starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          starCtx.fillStyle = s.tint;
+          starCtx.globalAlpha = alpha;
+          starCtx.fill();
+        }
+
+        // Occasional shooting star
+        if (Math.random() < 0.007 && shootingStars.length < 2) {
+          spawnShootingStar();
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss = shootingStars[i];
+          ss.x += ss.vx;
+          ss.y += ss.vy;
+          ss.life -= 0.018;
+
+          const grad = starCtx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+          grad.addColorStop(0, 'rgba(253, 230, 184, ' + Math.max(ss.life, 0) + ')');
+          grad.addColorStop(1, 'rgba(251, 113, 133, 0)');
+
+          starCtx.globalAlpha = 1;
+          starCtx.strokeStyle = grad;
+          starCtx.lineWidth = 2;
+          starCtx.beginPath();
+          starCtx.moveTo(ss.x, ss.y);
+          starCtx.lineTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+          starCtx.stroke();
+
+          if (ss.life <= 0) shootingStars.splice(i, 1);
+        }
+
+        starCtx.globalAlpha = 1;
+        requestAnimationFrame(animateStarfield);
+      }
+
+      /* ======================================================================
+         4. REALISTIC PHYSICS FIREWORKS CANVAS
+         ====================================================================== */
+      const fwCanvas = document.getElementById('fireworksCanvas');
+      const fwCtx = fwCanvas.getContext('2d');
+      let rockets = [];
+      let sparks = [];
+      const FW_COLORS = ['#f6d38b', '#fb7185', '#fde68a', '#fecdd3', '#ffffff', '#f472b6'];
+
+      function resizeFireworks() {
+        fwCanvas.width = window.innerWidth;
+        fwCanvas.height = window.innerHeight;
+      }
+
+      function createBurst(x, y, count) {
+        const total = count || 58;
+        const primary = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+        const secondary = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+        for (let i = 0; i < total; i++) {
+          const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 5.2 + 1.4;
+          sparks.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            color: i % 3 === 0 ? secondary : primary,
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.012,
+            size: Math.random() * 2.2 + 1.2
+          });
+        }
+      }
+
+      function launchRocket(targetX, targetY) {
+        const x = targetX != null ? targetX : (window.innerWidth * (0.18 + Math.random() * 0.64));
+        const ty = targetY != null ? targetY : (window.innerHeight * (0.16 + Math.random() * 0.34));
+        rockets.push({
+          x: x,
+          y: window.innerHeight + 10,
+          targetY: ty,
+          vy: -(9.5 + Math.random() * 3.5),
+          color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
+        });
+      }
+
+      function launchFireworkShow(waves) {
+        const count = waves || 5;
+        for (let i = 0; i < count; i++) {
+          setTimeout(function () { launchRocket(); }, i * 260);
+        }
+      }
+
+      function animateFireworks() {
+        fwCtx.globalCompositeOperation = 'destination-out';
+        fwCtx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+        fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+        fwCtx.globalCompositeOperation = 'lighter';
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          r.vy *= 0.985;
+
+          fwCtx.beginPath();
+          fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          fwCtx.fillStyle = r.color;
+          fwCtx.fill();
+
+          if (r.y <= r.targetY || r.vy > -2) {
+            createBurst(r.x, r.y, 64);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055; // gravity
+          p.vx *= 0.975;
+          p.vy *= 0.975;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          fwCtx.globalAlpha = p.alpha;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fillStyle = p.color;
+          fwCtx.fill();
+        }
+
+        fwCtx.globalAlpha = 1;
+        requestAnimationFrame(animateFireworks);
+      }
+
+      /* ======================================================================
+         5. AUDIO SYSTEM (song.mp3 + ROMANTIC AMBIENT PIANO FALLBACK)
+         ====================================================================== */
+      const bgSong = document.getElementById('bgSong');
+      const vinylBtn = document.getElementById('vinylBtn');
+      const vinylLabel = document.getElementById('vinylLabel');
+
+      let isMusicPlaying = false;
+      let songFailed = false;
+      let usingAmbientFallback = false;
+      let audioCtx = null;
+      let chordTimer = null;
+      let chordStep = 0;
+      let uploadedSongUrl = null;
+
+      // Warm romantic ambient chord progression (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+      const ROMANTIC_CHORDS = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 329.63]
+      ];
+
+      bgSong.addEventListener('error', function () {
+        songFailed = true;
+        if (isMusicPlaying && !usingAmbientFallback) {
+          startAmbientChords();
+        }
+      });
+
+      bgSong.addEventListener('playing', function () {
+        stopAmbientChords();
+        usingAmbientFallback = false;
+        isMusicPlaying = true;
+        updateVinylUI();
+      });
+
+      function playWarmChord(freqs) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        freqs.forEach(function (freq, idx) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.0005, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.08 + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 3.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 3.4);
+        });
+      }
+
+      function scheduleAmbientLoop() {
+        if (!usingAmbientFallback || !isMusicPlaying) return;
+        playWarmChord(ROMANTIC_CHORDS[chordStep % ROMANTIC_CHORDS.length]);
+        chordStep++;
+        chordTimer = setTimeout(scheduleAmbientLoop, 3200);
+      }
+
+      function startAmbientChords() {
+        try {
+          usingAmbientFallback = true;
+          isMusicPlaying = true;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          clearTimeout(chordTimer);
+          scheduleAmbientLoop();
+          updateVinylUI();
+        } catch (err) {
+          console.warn('Web Audio unavailable:', err);
+        }
+      }
+
+      function stopAmbientChords() {
+        clearTimeout(chordTimer);
+        chordTimer = null;
+      }
+
+      function updateVinylUI() {
+        vinylBtn.classList.toggle('playing', isMusicPlaying);
+        vinylLabel.textContent = isMusicPlaying ? 'Playing' : 'Paused';
+      }
+
+      function startAudio() {
+        vinylBtn.classList.add('visible');
+        isMusicPlaying = true;
+        updateVinylUI();
+
+        if (!songFailed) {
+          try {
+            const p = bgSong.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () { startAmbientChords(); });
+            }
+          } catch (err) {
+            startAmbientChords();
+          }
+        } else {
+          startAmbientChords();
+        }
+      }
+
+      function pauseAudio() {
+        isMusicPlaying = false;
+        try { bgSong.pause(); } catch (err) {}
+        stopAmbientChords();
+        updateVinylUI();
+      }
+
+      vinylBtn.addEventListener('click', function () {
+        if (isMusicPlaying) pauseAudio();
+        else startAudio();
+      });
+
+      /* ======================================================================
+         6. COUNTDOWN TO JAN 1, 2027 & RELATIONSHIP COUNTER
+         ====================================================================== */
+      const target2027 = new Date('2027-01-01T00:00:00').getTime();
+      const countdownWrap = document.getElementById('countdownWrap');
+
+      function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+      function updateTimers() {
+        const now = Date.now();
+
+        // 1. New Year 2027 Countdown
+        const diffNY = target2027 - now;
+        if (diffNY <= 0) {
+          countdownWrap.innerHTML = '<div class="welcome-2027-pill">✨ Welcome to 2027 ✨</div>';
+        } else {
+          const d = Math.floor(diffNY / 86400000);
+          const h = Math.floor((diffNY % 86400000) / 3600000);
+          const m = Math.floor((diffNY % 3600000) / 60000);
+          const s = Math.floor((diffNY % 60000) / 1000);
+          const dEl = document.getElementById('cdDays');
+          if (dEl) {
+            dEl.textContent = pad2(d);
+            document.getElementById('cdHours').textContent = pad2(h);
+            document.getElementById('cdMins').textContent = pad2(m);
+            document.getElementById('cdSecs').textContent = pad2(s);
+          }
+        }
+
+        // 2. Together Since August 2026 Live Counter
+        const startMs = new Date(state.startDate).getTime();
+        const diffRel = Math.max(0, now - startMs);
+        document.getElementById('relDays').textContent = Math.floor(diffRel / 86400000);
+        document.getElementById('relHours').textContent = pad2((diffRel % 86400000) / 3600000);
+        document.getElementById('relMins').textContent = pad2((diffRel % 3600000) / 60000);
+        document.getElementById('relSecs').textContent = pad2((diffRel % 60000) / 1000);
+      }
+
+      /* ======================================================================
+         7. MIDNIGHT PORTAL ENTRY
+         ====================================================================== */
+      const portalEl = document.getElementById('midnightPortal');
+      const mainEl = document.getElementById('mainExperience');
+      const enterPortalBtn = document.getElementById('enterPortalBtn');
+      let entered = false;
+
+      enterPortalBtn.addEventListener('click', function () {
+        if (entered) return;
+        entered = true;
+        startAudio();
+        launchFireworkShow(6);
+
+        portalEl.classList.add('fade-out');
+        mainEl.classList.add('active');
+
+        setTimeout(function () {
+          portalEl.style.display = 'none';
+          observeReveals();
+        }, 900);
+      });
+
+      /* ======================================================================
+         8. SCROLL REVEAL & AUTO-TYPEWRITER LETTER
+         ====================================================================== */
+      const letterBody = document.getElementById('letterBody');
+      const readFullLetterBtn = document.getElementById('readFullLetterBtn');
+      let letterStarted = false;
+      let letterTimer = null;
+      let letterIdx = 0;
+
+      function startLetterTyping() {
+        if (letterStarted) return;
+        letterStarted = true;
+        clearInterval(letterTimer);
+        letterIdx = 0;
+        letterBody.innerHTML = '';
+
+        letterTimer = setInterval(function () {
+          if (letterIdx <= state.letter.length) {
+            letterBody.textContent = state.letter.slice(0, letterIdx);
+            const caret = document.createElement('span');
+            caret.className = 'typing-caret';
+            letterBody.appendChild(caret);
+            letterIdx++;
+          } else {
+            clearInterval(letterTimer);
+            letterBody.textContent = state.letter;
+            readFullLetterBtn.style.display = 'none';
+          }
+        }, 24);
+      }
+
+      readFullLetterBtn.addEventListener('click', function () {
+        clearInterval(letterTimer);
+        letterStarted = true;
+        letterBody.textContent = state.letter;
+        readFullLetterBtn.style.display = 'none';
+      });
+
+      function observeReveals() {
+        const items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('in-view'); });
+          startLetterTyping();
+          return;
+        }
+
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              if (entry.target.id === 'letterSection') {
+                startLetterTyping();
+              }
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      /* ======================================================================
+         9. CINEMATIC PHOTO GALLERY + LIGHTBOX
+         ====================================================================== */
+      const carousel = document.getElementById('photoCarousel');
+      const dotsWrap = document.getElementById('carouselDots');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      let activePhotoIdx = 0;
+
+      function renderGallery() {
+        carousel.innerHTML = '';
+        dotsWrap.innerHTML = '';
+
+        state.photos.forEach(function (photo, idx) {
+          const slide = document.createElement('div');
+          slide.className = 'photo-slide';
+
+          const frame = document.createElement('div');
+          frame.className = 'photo-frame';
+
+          const img = document.createElement('img');
+          img.src = photo.customUrl || photo.file;
+          img.alt = photo.caption;
+
+          img.onerror = function () {
+            img.style.display = 'none';
+            const fb = document.createElement('div');
+            fb.className = 'photo-fallback';
+            fb.innerHTML =
+              '<div class="photo-fallback-icon">✨</div>' +
+              '<div class="photo-fallback-quote">' + photo.quote + '</div>' +
+              '<div class="photo-fallback-hint">Upload <strong>' + photo.file + '</strong> to GitHub or preview via ⚙ below</div>';
+            frame.appendChild(fb);
+          };
+
+          frame.appendChild(img);
+
+          const cap = document.createElement('div');
+          cap.className = 'photo-caption';
+          cap.textContent = photo.caption;
+
+          const meta = document.createElement('div');
+          meta.className = 'photo-meta';
+          meta.textContent = photo.meta;
+
+          slide.appendChild(frame);
+          slide.appendChild(cap);
+          slide.appendChild(meta);
+
+          slide.addEventListener('click', function () {
+            if (img.style.display !== 'none' && img.complete && img.naturalWidth > 0) {
+              lightboxImg.src = img.src;
+              lightboxCaption.textContent = photo.caption;
+              lightbox.classList.add('open');
+            }
+          });
+
+          carousel.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.className = 'car-dot' + (idx === activePhotoIdx ? ' active' : '');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', 'Photo ' + (idx + 1));
+          dot.addEventListener('click', function () { scrollToPhoto(idx); });
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      function scrollToPhoto(idx) {
+        activePhotoIdx = (idx + state.photos.length) % state.photos.length;
+        const slideWidth = carousel.clientWidth + 16;
+        carousel.scrollTo({ left: activePhotoIdx * slideWidth, behavior: 'smooth' });
+        updateDots();
+      }
+
+      function updateDots() {
+        const dots = dotsWrap.querySelectorAll('.car-dot');
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activePhotoIdx); });
+      }
+
+      carousel.addEventListener('scroll', function () {
+        const slideWidth = carousel.clientWidth + 16;
+        if (slideWidth > 0) {
+          const idx = Math.round(carousel.scrollLeft / slideWidth);
+          if (idx !== activePhotoIdx && idx >= 0 && idx < state.photos.length) {
+            activePhotoIdx = idx;
+            updateDots();
+          }
+        }
+      }, { passive: true });
+
+      document.getElementById('prevPhotoBtn').addEventListener('click', function () { scrollToPhoto(activePhotoIdx - 1); });
+      document.getElementById('nextPhotoBtn').addEventListener('click', function () { scrollToPhoto(activePhotoIdx + 1); });
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', function () { lightbox.classList.remove('open'); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+      /* ======================================================================
+         10. INTERACTIVE SKY LANTERN RITUAL
+         ====================================================================== */
+      const wishInput = document.getElementById('wishInput');
+      const releaseLanternBtn = document.getElementById('releaseLanternBtn');
+      const lanternLayer = document.getElementById('lanternLayer');
+      const wishCountEl = document.getElementById('wishCount');
+      const lanternReply = document.getElementById('lanternReply');
+      let wishesSent = 0;
+
+      document.querySelectorAll('.wish-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          wishInput.value = chip.getAttribute('data-wish');
+        });
+      });
+
+      releaseLanternBtn.addEventListener('click', function () {
+        const wishText = wishInput.value.trim() || 'Always us in 2027 ✨';
+        wishesSent++;
+        wishCountEl.textContent = wishesSent;
+        lanternReply.classList.add('show');
+
+        const lantern = document.createElement('div');
+        lantern.className = 'sky-lantern';
+        lantern.style.left = (16 + Math.random() * 68) + 'vw';
+
+        const tag = document.createElement('span');
+        tag.className = 'lantern-tag';
+        tag.textContent = wishText.length > 26 ? wishText.slice(0, 24) + '…' : wishText;
+        lantern.appendChild(tag);
+
+        lanternLayer.appendChild(lantern);
+        setTimeout(function () { lantern.remove(); }, 9800);
+
+        launchFireworkShow(3);
+        wishInput.value = '';
+        showToast('Your wish is floating into 2027 🏮✨');
+      });
+
+      /* ======================================================================
+         11. 6 INTERACTIVE 3D PROMISE FLIP CARDS
+         ====================================================================== */
+      function renderPromises() {
+        const grid = document.getElementById('promiseGrid');
+        grid.innerHTML = '';
+        state.promises.forEach(function (p) {
+          const card = document.createElement('div');
+          card.className = 'flip-card';
+          card.innerHTML =
+            '<div class="flip-inner">' +
+              '<div class="flip-face flip-front">' +
+                '<div class="flip-icon">' + p.icon + '</div>' +
+                '<div class="flip-title">' + p.title + '</div>' +
+                '<div class="flip-tap">Tap to flip</div>' +
+              '</div>' +
+              '<div class="flip-face flip-back">' + p.back + '</div>' +
+            '</div>';
+
+          card.addEventListener('click', function (e) {
+            card.classList.toggle('flipped');
+            createBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      /* ======================================================================
+         12. GRAND FINALE: PRESS & HOLD HEART SCANNER
+         ====================================================================== */
+      const holdBtn = document.getElementById('holdHeartBtn');
+      const ringProgress = document.getElementById('ringProgress');
+      const holdStatus = document.getElementById('holdStatus');
+      const scannerWrap = document.getElementById('scannerWrap');
+      const scannerSubtitle = document.getElementById('scannerSubtitle');
+      const goldenPass = document.getElementById('goldenPass');
+
+      const RING_CIRC = 377;
+      let holdRAF = null;
+      let holdStart = 0;
+      let passUnlocked = false;
+      const HOLD_DURATION = 2000; // 2 seconds
+
+      function startHold(e) {
+        if (passUnlocked) return;
+        e.preventDefault();
+        holdBtn.classList.add('holding');
+        holdStart = performance.now();
+        holdStatus.textContent = 'Keep holding… unlocking your gift ✨';
+
+        function step(now) {
+          const pct = Math.min(1, (now - holdStart) / HOLD_DURATION);
+          ringProgress.style.strokeDashoffset = RING_CIRC * (1 - pct);
+          if (pct >= 1) {
+            unlockGoldenPass();
+          } else {
+            holdRAF = requestAnimationFrame(step);
+          }
+        }
+        holdRAF = requestAnimationFrame(step);
+      }
+
+      function cancelHold() {
+        if (passUnlocked) return;
+        cancelAnimationFrame(holdRAF);
+        holdBtn.classList.remove('holding');
+        ringProgress.style.strokeDashoffset = RING_CIRC;
+        holdStatus.textContent = 'Hold the heart for 2 seconds…';
+      }
+
+      function unlockGoldenPass() {
+        passUnlocked = true;
+        cancelAnimationFrame(holdRAF);
+        scannerWrap.style.display = 'none';
+        scannerSubtitle.textContent = 'Unlocked exclusively for you, Prachiii ✨';
+        goldenPass.classList.add('unlocked');
+        launchFireworkShow(8);
+        showToast('2027 VIP Forever Pass Unlocked! 💖');
+      }
+
+      holdBtn.addEventListener('mousedown', startHold);
+      holdBtn.addEventListener('touchstart', startHold, { passive: false });
+      window.addEventListener('mouseup', cancelHold);
+      window.addEventListener('touchend', cancelHold);
+      window.addEventListener('touchcancel', cancelHold);
+
+      /* ======================================================================
+         13. FIREWORKS BUTTON & DOUBLE-TAP SKY
+         ====================================================================== */
+      document.getElementById('launchFireworksBtn').addEventListener('click', function () {
+        launchFireworkShow(6);
+      });
+
+      let lastTapTime = 0;
+      document.addEventListener('touchend', function (e) {
+        if (e.target.closest('button, input, textarea, .photo-slide, .flip-card, .drawer-panel')) return;
+        const now = Date.now();
+        if (now - lastTapTime < 300) {
+          const touch = e.changedTouches[0];
+          createBurst(touch.clientX, touch.clientY, 55);
+        }
+        lastTapTime = now;
+      }, { passive: true });
+
+      document.addEventListener('dblclick', function (e) {
+        if (e.target.closest('button, input, textarea, .photo-slide, .flip-card, .drawer-panel')) return;
+        createBurst(e.clientX, e.clientY, 55);
+      });
+
+      /* ======================================================================
+         14. DISCREET CUSTOMIZE & LIVE PREVIEW DRAWER
+         ====================================================================== */
+      const drawer = document.getElementById('customizeDrawer');
+      const inputStartDate = document.getElementById('inputStartDate');
+      const inputLetterText = document.getElementById('inputLetterText');
+
+      document.getElementById('openDrawerBtn').addEventListener('click', function () {
+        inputStartDate.value = state.startDate.slice(0, 10);
+        inputLetterText.value = state.letter;
+        drawer.classList.add('open');
+      });
+
+      document.getElementById('closeDrawerBtn').addEventListener('click', function () {
+        drawer.classList.remove('open');
+      });
+
+      drawer.addEventListener('click', function (e) {
+        if (e.target === drawer) drawer.classList.remove('open');
+      });
+
+      document.querySelectorAll('.photo-upload-input').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const slot = parseInt(input.getAttribute('data-slot'), 10);
+          state.photos[slot].customUrl = URL.createObjectURL(file);
+          renderGallery();
+          scrollToPhoto(slot);
+          showToast('Previewing Photo ' + (slot + 1) + ' ✨');
+        });
+      });
+
+      document.getElementById('inputMp3Test').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (uploadedSongUrl) URL.revokeObjectURL(uploadedSongUrl);
+        uploadedSongUrl = URL.createObjectURL(file);
+        songFailed = false;
+        bgSong.src = uploadedSongUrl;
+        bgSong.load();
+        startAudio();
+        showToast('Playing your selected MP3 🎵');
+      });
+
+      document.getElementById('saveDrawerBtn').addEventListener('click', function () {
+        if (inputStartDate.value) {
+          state.startDate = inputStartDate.value + 'T00:00:00';
+          const dObj = new Date(state.startDate);
+          const formatted = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          document.getElementById('startDateLabel').textContent = 'Counting every heartbeat since ' + formatted;
+        }
+        if (inputLetterText.value.trim()) {
+          state.letter = inputLetterText.value.trim();
+          if (letterStarted) {
+            clearInterval(letterTimer);
+            letterBody.textContent = state.letter;
+            readFullLetterBtn.style.display = 'none';
+          }
+        }
+        updateTimers();
+        drawer.classList.remove('open');
+        showToast('Changes applied! 💖');
+      });
+
+      /* ======================================================================
+         15. INITIALIZATION
+         ====================================================================== */
+      window.addEventListener('resize', function () {
+        resizeStarfield();
+        resizeFireworks();
+      });
+
+      window.onload = function () {
+        resizeStarfield();
+        resizeFireworks();
+        animateStarfield();
+        animateFireworks();
+        renderGallery();
+        renderPromises();
+        updateTimers();
+        setInterval(updateTimers, 1000);
+      };
+    })();
+  </script>
+</body>
+</html>
